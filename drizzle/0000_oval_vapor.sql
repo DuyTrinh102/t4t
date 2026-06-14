@@ -5,7 +5,7 @@ CREATE TABLE "household_members" (
 	"user_id" uuid NOT NULL,
 	"role" "member_role" DEFAULT 'member' NOT NULL,
 	"joined_at" timestamp with time zone DEFAULT now() NOT NULL,
-	CONSTRAINT "household_members_household_id_user_id_unique" UNIQUE("household_id","user_id")
+	CONSTRAINT "household_members_household_id_user_id_pk" PRIMARY KEY("household_id","user_id")
 );
 --> statement-breakpoint
 CREATE TABLE "households" (

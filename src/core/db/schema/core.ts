@@ -1,4 +1,4 @@
-import { pgTable, uuid, text, timestamp, pgEnum, unique } from 'drizzle-orm/pg-core'
+import { pgTable, uuid, text, timestamp, pgEnum, primaryKey } from 'drizzle-orm/pg-core'
 
 export const memberRole = pgEnum('member_role', ['owner', 'member'])
 
@@ -29,5 +29,5 @@ export const householdMembers = pgTable(
     role: memberRole('role').notNull().default('member'),
     joinedAt: timestamp('joined_at', { withTimezone: true }).defaultNow().notNull(),
   },
-  (t) => ({ memberUnique: unique().on(t.householdId, t.userId) }),
+  (t) => ({ pk: primaryKey({ columns: [t.householdId, t.userId] }) }),
 )

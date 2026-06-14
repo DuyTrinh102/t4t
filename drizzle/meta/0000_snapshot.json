@@ -1,5 +1,5 @@
 {
-  "id": "2f0018f8-c379-4723-99ae-0c72035f7ecb",
+  "id": "426e4010-f591-4c47-aeb3-3f72fac3dfd5",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -65,17 +65,16 @@
           "onUpdate": "no action"
         }
       },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "household_members_household_id_user_id_unique": {
-          "name": "household_members_household_id_user_id_unique",
-          "nullsNotDistinct": false,
+      "compositePrimaryKeys": {
+        "household_members_household_id_user_id_pk": {
+          "name": "household_members_household_id_user_id_pk",
           "columns": [
             "household_id",
             "user_id"
           ]
         }
       },
+      "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
       "isRLSEnabled": false
