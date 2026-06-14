@@ -22,6 +22,7 @@ services:
     command: sh -c "npm run db:migrate && npm run dev"
     environment:
       DATABASE_URL: postgres://t4t:t4t@db:5432/t4t
+      # DEV ONLY — generate a real secret for any non-local environment (npx auth secret). Do NOT reuse this.
       AUTH_SECRET: dev-secret-change-me
       AUTH_TRUST_HOST: "true"
     ports:
