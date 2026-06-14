@@ -5,8 +5,8 @@ export function formatVND(amount: number): string {
 }
 
 export function parseVND(input: string): number {
-  const digits = input.replace(/[^\d-]/g, '')
-  if (digits === '' || digits === '-') {
+  const digits = input.replace(/\D/g, '')
+  if (digits === '') {
     throw new Error(`Số tiền không hợp lệ: "${input}"`)
   }
   return parseInt(digits, 10)

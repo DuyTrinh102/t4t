@@ -20,5 +20,6 @@ describe('parseVND', () => {
   it('ném lỗi khi không có chữ số', () => {
     expect(() => parseVND('abc')).toThrow()
     expect(() => parseVND('')).toThrow()
+    expect(() => parseVND('-')).toThrow()
   })
 })
