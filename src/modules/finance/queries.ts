@@ -2,6 +2,7 @@ import { and, desc, eq, gte, lte } from 'drizzle-orm'
 import { db } from '@/core/db/client'
 import { transactions, categories } from './schema'
 import { users } from '@/core/db/schema/core'
+import type { CategorySlug } from './catalog'
 
 export type NewTransactionInput = {
   householdId: string
@@ -64,4 +65,36 @@ export async function listCategories(householdId: string) {
     .select()
     .from(categories)
     .where(and(eq(categories.householdId, householdId), eq(categories.archived, false)))
+}
+
+export async function listAllTransactionsForApp(householdId: string): Promise<Array<{
+  id: string
+  type: 'income' | 'expense'
+  amount: number
+  slug: CategorySlug
+  note: string
+  date: string
+}>> {
+  const rows = await db
+    .select({
+      id: transactions.id,
+      type: transactions.type,
+      amount: transactions.amount,
+      note: transactions.note,
+      occurredAt: transactions.occurredAt,
+      categoryIcon: categories.icon,
+    })
+    .from(transactions)
+    .leftJoin(categories, eq(transactions.categoryId, categories.id))
+    .where(eq(transactions.householdId, householdId))
+    .orderBy(desc(transactions.occurredAt), desc(transactions.id))
+
+  return rows.map((r) => ({
+    id: r.id,
+    type: r.type,
+    amount: r.amount,
+    note: r.note,
+    slug: (r.categoryIcon ?? 'other') as CategorySlug,
+    date: r.occurredAt.toISOString().slice(0, 10),
+  }))
 }

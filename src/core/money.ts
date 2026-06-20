@@ -11,3 +11,14 @@ export function parseVND(input: string): number {
   }
   return parseInt(digits, 10)
 }
+
+export function fmtPlain(n: number): string {
+  return Math.round(n).toLocaleString('vi-VN')
+}
+
+export function fmtTr(n: number): string {
+  if (n >= 1_000_000) {
+    return (Math.round(n / 100_000) / 10).toString().replace('.', ',') + ' tr'
+  }
+  return Math.round(n / 1000) + 'k'
+}
