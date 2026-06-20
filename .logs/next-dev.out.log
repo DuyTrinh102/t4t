@@ -1,0 +1,35 @@
+
+> t4t@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.9 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://172.27.32.1:3000
+- Environments: .env.local
+✓ Ready in 416ms
+
+ GET / 307 in 257ms (next.js: 139ms, application-code: 118ms)
+ GET /login 200 in 582ms (next.js: 523ms, application-code: 59ms)
+ GET / 307 in 95ms (next.js: 7ms, application-code: 88ms)
+ GET /login 200 in 43ms (next.js: 3ms, application-code: 40ms)
+ GET /register 200 in 313ms (next.js: 296ms, application-code: 17ms)
+ GET /login?registered=1 200 in 22ms (next.js: 1696µs, application-code: 20ms)
+ POST /register 303 in 135ms (next.js: 2ms, application-code: 133ms)
+  └─ ƒ registerAction({}) in 96ms src/app/(auth)/register/actions.ts
+ GET /finance 200 in 417ms (next.js: 332ms, application-code: 84ms)
+ POST /login?registered=1 303 in 518ms (next.js: 4ms, application-code: 514ms)
+  └─ ƒ loginAction({}) in 86ms src/app/(auth)/login/actions.ts
+ GET /finance/transactions/new 200 in 349ms (next.js: 303ms, application-code: 47ms)
+ GET /finance 200 in 47ms (next.js: 3ms, application-code: 44ms)
+ POST /finance/transactions/new 303 in 75ms (next.js: 4ms, application-code: 71ms)
+  └─ ƒ createTransactionAction({}) in 13ms src/app/(app)/finance/transactions/new/actions.ts
+ GET /finance 200 in 9ms (next.js: 3ms, application-code: 6ms)
+ GET /finance 200 in 33ms (next.js: 3ms, application-code: 30ms)
+ GET /finance/transactions/new 200 in 36ms (next.js: 5ms, application-code: 31ms)
+ GET /finance 200 in 33ms (next.js: 1756µs, application-code: 31ms)
+✓ Compiled in 14ms
+✓ Compiled in 37ms
+✓ Compiled in 17ms
+✓ Compiled in 589ms
+✓ Compiled in 138ms
+✓ Compiled in 60ms
