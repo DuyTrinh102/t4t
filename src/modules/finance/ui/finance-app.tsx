@@ -23,7 +23,7 @@ import { CategoryChip, CategoryDot } from './category-chip'
 import { Donut } from './donut'
 import { TrendBars } from './trend-bars'
 
-const TODAY = '2026-06-20'
+const TODAY = new Date().toISOString().slice(0, 10)
 
 interface FinanceAppProps {
   tx: Tx[]
@@ -370,7 +370,7 @@ export function FinanceApp({ tx, userName, addAction, signOutAction }: FinanceAp
                     Ngân sách tháng 6
                   </span>
                   <span style={{ fontSize: 13, color: '#9A958B', fontWeight: 500 }}>
-                    còn 11 ngày
+                    {(() => { const now = new Date(); const daysLeft = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate() - now.getDate(); return `còn ${daysLeft} ngày` })()}
                   </span>
                 </div>
                 <div
@@ -499,7 +499,7 @@ export function FinanceApp({ tx, userName, addAction, signOutAction }: FinanceAp
                     <TxRow
                       key={t.id}
                       t={t}
-                      sub={`${CATEGORIES[t.slug].label} · ${t.date.slice(8)}/06`}
+                      sub={`${CATEGORIES[t.slug].label} · ${t.date.slice(8, 10)}/${t.date.slice(5, 7)}`}
                     />
                   ))}
                   {tx.length === 0 && (
@@ -978,7 +978,7 @@ export function FinanceApp({ tx, userName, addAction, signOutAction }: FinanceAp
                     <TxRow
                       key={t.id}
                       t={t}
-                      sub={`${CATEGORIES[t.slug].label} · ${t.date.slice(8)}/06`}
+                      sub={`${CATEGORIES[t.slug].label} · ${t.date.slice(8, 10)}/${t.date.slice(5, 7)}`}
                     />
                   ))}
                   {tx.length === 0 && (

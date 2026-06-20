@@ -2,7 +2,9 @@ import { and, desc, eq, gte, lte } from 'drizzle-orm'
 import { db } from '@/core/db/client'
 import { transactions, categories } from './schema'
 import { users } from '@/core/db/schema/core'
-import type { CategorySlug } from './catalog'
+import { EXPENSE_SLUGS, INCOME_SLUGS, type CategorySlug } from './catalog'
+
+const VALID_SLUGS = new Set<string>([...EXPENSE_SLUGS, ...INCOME_SLUGS])
 
 export type NewTransactionInput = {
   householdId: string
@@ -94,7 +96,7 @@ export async function listAllTransactionsForApp(householdId: string): Promise<Ar
     type: r.type,
     amount: r.amount,
     note: r.note,
-    slug: (r.categoryIcon ?? 'other') as CategorySlug,
+    slug: (VALID_SLUGS.has(r.categoryIcon ?? '') ? r.categoryIcon : 'other') as CategorySlug,
     date: r.occurredAt.toISOString().slice(0, 10),
   }))
 }
