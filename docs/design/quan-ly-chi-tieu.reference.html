@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  ::-webkit-scrollbar{width:0;height:0}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+</style>
+</helmet>
+
+<div style="min-width:100%;min-height:100vh;width:max-content;box-sizing:border-box;padding:56px 64px;background:#E9E6DF;font-family:'Be Vietnam Pro',system-ui,sans-serif;display:flex;gap:64px;align-items:flex-start">
+
+  <!-- ============ MOBILE ============ -->
+  <div style="flex:none;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;align-items:baseline;gap:10px;padding-left:4px">
+      <span style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8B8579">Mobile</span>
+      <span style="font-size:13px;color:#A8A296">nhập nhanh hằng ngày</span>
+    </div>
+
+    <x-import component="IOSDevice" from="./ios-frame.jsx" width="402" height="874" hint-size="402px,874px">
+      <div style="height:100%;position:relative;background:#F6F4EF;font-family:'Be Vietnam Pro',system-ui,sans-serif;-webkit-font-smoothing:antialiased">
+
+        <!-- scrollable region -->
+        <div style="height:100%;overflow-y:auto;overflow-x:hidden;padding:58px 0 132px">
+
+          <!-- ===== HOME ===== -->
+          <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <div style="padding:6px 22px 4px">
+              <div style="font-size:14px;color:#9A958B;font-weight:500">Xin chào, Minh 👋</div>
+              <div style="font-size:30px;font-weight:700;color:#23211C;letter-spacing:-.02em;margin-top:2px">Tổng quan</div>
+            </div>
+
+            <!-- balance card -->
+            <div style="margin:16px 18px 0;border-radius:26px;padding:22px 22px 20px;background:linear-gradient(155deg,oklch(0.46 0.10 158),oklch(0.40 0.09 162));box-shadow:0 16px 30px -12px oklch(0.46 0.10 158 / .5);color:#fff;position:relative;overflow:hidden">
+              <div style="font-size:13px;font-weight:500;color:rgba(255,255,255,.72)">Số dư khả dụng</div>
+              <div style="font-size:34px;font-weight:700;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums">{{ balanceLabel }}</div>
+              <div style="display:flex;gap:10px;margin-top:18px">
+                <div style="flex:1;background:rgba(255,255,255,.12);border-radius:15px;padding:11px 13px">
+                  <div style="font-size:11.5px;color:rgba(255,255,255,.7);font-weight:500">Thu tháng này</div>
+                  <div style="font-size:15px;font-weight:600;margin-top:3px;font-variant-numeric:tabular-nums">{{ incomeLabel }}</div>
+                </div>
+                <div style="flex:1;background:rgba(255,255,255,.12);border-radius:15px;padding:11px 13px">
+                  <div style="font-size:11.5px;color:rgba(255,255,255,.7);font-weight:500">Chi tháng này</div>
+                  <div style="font-size:15px;font-weight:600;margin-top:3px;font-variant-numeric:tabular-nums">{{ spentLabel }}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- budget summary -->
+            <div style="margin:14px 18px 0;background:#fff;border-radius:22px;padding:18px;box-shadow:0 2px 10px rgba(35,33,28,.04)">
+              <div style="display:flex;justify-content:space-between;align-items:baseline">
+                <span style="font-size:14.5px;font-weight:600;color:#23211C">Ngân sách tháng 6</span>
+                <span style="font-size:13px;color:#9A958B;font-weight:500">còn {{ daysLeftLabel }}</span>
+              </div>
+              <div style="height:11px;border-radius:99px;background:#EFEDE6;margin:13px 0 9px;overflow:hidden">
+                <div style="{{ budgetBarStyle }}"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:13px">
+                <span style="color:#6B675F;font-weight:500;font-variant-numeric:tabular-nums">{{ budgetSpentLabel }} / {{ budgetTotalLabel }}</span>
+                <span style="color:oklch(0.46 0.10 158);font-weight:600;font-variant-numeric:tabular-nums">Còn {{ budgetRemainLabel }}</span>
+              </div>
+            </div>
+
+            <!-- top categories -->
+            <div style="margin:14px 18px 0;background:#fff;border-radius:22px;padding:18px 18px 8px;box-shadow:0 2px 10px rgba(35,33,28,.04)">
+              <div style="font-size:14.5px;font-weight:600;color:#23211C;margin-bottom:14px">Chi nhiều nhất</div>
+              <sc-for list="{{ topCats }}" as="c" hint-placeholder-count="3">
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+                  <div>{{ c.chip }}</div>
+                  <div style="flex:1;min-width:0">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+                      <span style="font-size:13.5px;font-weight:500;color:#33312B">{{ c.label }}</span>
+                      <span style="font-size:13.5px;font-weight:600;color:#33312B;font-variant-numeric:tabular-nums">{{ c.amountLabel }}</span>
+                    </div>
+                    <div style="height:7px;border-radius:99px;background:#EFEDE6;overflow:hidden">
+                      <div style="{{ c.barStyle }}"></div>
+                    </div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+
+            <!-- recent -->
+            <div style="margin:14px 18px 0">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;padding:0 4px 10px">
+                <span style="font-size:14.5px;font-weight:600;color:#23211C">Gần đây</span>
+                <span onClick="{{ goHistory }}" style="font-size:13px;color:oklch(0.46 0.10 158);font-weight:600;cursor:pointer">Xem tất cả</span>
+              </div>
+              <div style="background:#fff;border-radius:22px;padding:6px 16px;box-shadow:0 2px 10px rgba(35,33,28,.04)">
+                <sc-for list="{{ recent }}" as="t" hint-placeholder-count="4">
+                  <div style="display:flex;align-items:center;gap:13px;padding:11px 0;border-bottom:1px solid rgba(35,33,28,.05)">
+                    <div>{{ t.chip }}</div>
+                    <div style="flex:1;min-width:0">
+                      <div style="font-size:14px;font-weight:500;color:#23211C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.note }}</div>
+                      <div style="font-size:12px;color:#A8A296;margin-top:1px">{{ t.sub }}</div>
+                    </div>
+                    <div style="{{ t.amtStyle }}">{{ t.amtLabel }}</div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+          </sc-if>
+
+          <!-- ===== HISTORY ===== -->
+          <sc-if value="{{ isHistory }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <div style="padding:6px 22px 4px">
+              <div style="font-size:14px;color:#9A958B;font-weight:500">Tháng 6, 2026</div>
+              <div style="font-size:30px;font-weight:700;color:#23211C;letter-spacing:-.02em;margin-top:2px">Lịch sử</div>
+            </div>
+            <!-- filter chips -->
+            <div style="display:flex;gap:8px;padding:14px 18px 6px">
+              <sc-for list="{{ filters }}" as="f" hint-placeholder-count="3">
+                <div onClick="{{ f.onClick }}" style="{{ f.style }}">{{ f.label }}</div>
+              </sc-for>
+            </div>
+
+            <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+              <div style="margin:8px 18px 0">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;padding:10px 4px 8px">
+                  <span style="font-size:13px;font-weight:600;color:#6B675F">{{ g.dateLabel }}</span>
+                  <span style="font-size:13px;font-weight:600;color:#9A958B;font-variant-numeric:tabular-nums">{{ g.totalLabel }}</span>
+                </div>
+                <div style="background:#fff;border-radius:20px;padding:4px 16px;box-shadow:0 2px 10px rgba(35,33,28,.04)">
+                  <sc-for list="{{ g.items }}" as="t" hint-placeholder-count="2">
+                    <div style="display:flex;align-items:center;gap:13px;padding:11px 0;border-bottom:1px solid rgba(35,33,28,.05)">
+                      <div>{{ t.chip }}</div>
+                      <div style="flex:1;min-width:0">
+                        <div style="font-size:14px;font-weight:500;color:#23211C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.note }}</div>
+                        <div style="font-size:12px;color:#A8A296;margin-top:1px">{{ t.catLabel }}</div>
+                      </div>
+                      <div style="{{ t.amtStyle }}">{{ t.amtLabel }}</div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          </sc-if>
+
+          <!-- ===== REPORTS ===== -->
+          <sc-if value="{{ isReports }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <div style="padding:6px 22px 4px">
+              <div style="font-size:14px;color:#9A958B;font-weight:500">Tháng 6, 2026</div>
+              <div style="font-size:30px;font-weight:700;color:#23211C;letter-spacing:-.02em;margin-top:2px">Báo cáo</div>
+            </div>
+
+            <!-- donut -->
+            <div style="margin:16px 18px 0;background:#fff;border-radius:22px;padding:22px 18px;box-shadow:0 2px 10px rgba(35,33,28,.04)">
+              <div style="font-size:14.5px;font-weight:600;color:#23211C;margin-bottom:6px">Cơ cấu chi tiêu</div>
+              <div style="display:flex;align-items:center;gap:18px;margin-top:8px">
+                <div style="position:relative;width:140px;height:140px;flex:none;display:flex;align-items:center;justify-content:center">
+                  <div>{{ donutEl }}</div>
+                  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none">
+                    <div style="font-size:11px;color:#A8A296;font-weight:500">Tổng chi</div>
+                    <div style="font-size:16px;font-weight:700;color:#23211C;font-variant-numeric:tabular-nums">{{ totalTrLabel }}</div>
+                  </div>
+                </div>
+                <div style="flex:1;min-width:0">
+                  <sc-for list="{{ legend }}" as="l" hint-placeholder-count="5">
+                    <div style="display:flex;align-items:center;gap:9px;margin-bottom:11px">
+                      <div>{{ l.dot }}</div>
+                      <span style="flex:1;font-size:13px;color:#33312B;font-weight:500">{{ l.label }}</span>
+                      <span style="font-size:13px;font-weight:600;color:#23211C">{{ l.pctLabel }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+
+            <!-- trend -->
+            <div style="margin:14px 18px 0;background:#fff;border-radius:22px;padding:20px 18px;box-shadow:0 2px 10px rgba(35,33,28,.04)">
+              <div style="font-size:14.5px;font-weight:600;color:#23211C;margin-bottom:4px">Chi tiêu 6 tháng</div>
+              <div>{{ trendEl }}</div>
+            </div>
+          </div>
+          </sc-if>
+
+          <!-- ===== BUDGET ===== -->
+          <sc-if value="{{ isBudget }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <div style="padding:6px 22px 4px">
+              <div style="font-size:14px;color:#9A958B;font-weight:500">Tháng 6, 2026</div>
+              <div style="font-size:30px;font-weight:700;color:#23211C;letter-spacing:-.02em;margin-top:2px">Ngân sách</div>
+            </div>
+
+            <div style="margin:14px 18px 0;background:#fff;border-radius:22px;padding:18px;box-shadow:0 2px 10px rgba(35,33,28,.04)">
+              <div style="font-size:14.5px;font-weight:600;color:#23211C;margin-bottom:6px">Theo danh mục</div>
+              <sc-for list="{{ budgetItems }}" as="b" hint-placeholder-count="6">
+                <div style="padding:13px 0;border-bottom:1px solid rgba(35,33,28,.05)">
+                  <div style="display:flex;align-items:center;gap:11px;margin-bottom:9px">
+                    <div>{{ b.chip }}</div>
+                    <span style="flex:1;font-size:14px;font-weight:500;color:#23211C">{{ b.label }}</span>
+                    <span style="{{ b.statusStyle }}">{{ b.statusLabel }}</span>
+                  </div>
+                  <div style="height:8px;border-radius:99px;background:#EFEDE6;overflow:hidden">
+                    <div style="{{ b.barStyle }}"></div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;margin-top:7px;font-size:12px;color:#9A958B;font-variant-numeric:tabular-nums">
+                    <span>{{ b.spentLabel }}</span><span>{{ b.limitLabel }}</span>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+
+            <!-- goals -->
+            <div style="margin:18px 18px 0;display:flex;justify-content:space-between;align-items:baseline;padding:0 4px">
+              <span style="font-size:18px;font-weight:700;color:#23211C">Mục tiêu tiết kiệm</span>
+            </div>
+            <sc-for list="{{ goals }}" as="g" hint-placeholder-count="3">
+              <div style="margin:12px 18px 0;background:#fff;border-radius:22px;padding:18px;box-shadow:0 2px 10px rgba(35,33,28,.04)">
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:13px">
+                  <div>{{ g.chip }}</div>
+                  <div style="flex:1">
+                    <div style="font-size:15px;font-weight:600;color:#23211C">{{ g.name }}</div>
+                    <div style="font-size:12.5px;color:#9A958B;margin-top:1px">{{ g.etaLabel }}</div>
+                  </div>
+                  <div style="font-size:15px;font-weight:700;color:oklch(0.46 0.10 158)">{{ g.pctLabel }}</div>
+                </div>
+                <div style="height:9px;border-radius:99px;background:#EFEDE6;overflow:hidden">
+                  <div style="{{ g.barStyle }}"></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:13px;font-variant-numeric:tabular-nums">
+                  <span style="color:#33312B;font-weight:600">{{ g.savedLabel }}</span>
+                  <span style="color:#A8A296">/ {{ g.targetLabel }}</span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          </sc-if>
+
+        </div>
+
+        <!-- ===== TAB BAR ===== -->
+        <div style="position:absolute;left:0;right:0;bottom:0;z-index:40;padding:10px 16px 30px;background:linear-gradient(to top,#F6F4EF 62%,rgba(246,244,239,0));pointer-events:none">
+          <div style="pointer-events:auto;display:flex;align-items:center;background:rgba(255,255,255,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(35,33,28,.05);border-radius:26px;padding:9px 6px;box-shadow:0 10px 28px -8px rgba(35,33,28,.18)">
+            <sc-for list="{{ tabsLeft }}" as="t" hint-placeholder-count="2">
+              <div onClick="{{ t.onClick }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0">
+                <div>{{ t.iconEl }}</div>
+                <span style="{{ t.labelStyle }}">{{ t.label }}</span>
+              </div>
+            </sc-for>
+            <div onClick="{{ openAdd }}" style="flex:none;width:56px;display:flex;justify-content:center;cursor:pointer">
+              <div style="width:50px;height:50px;border-radius:18px;background:linear-gradient(150deg,oklch(0.52 0.11 156),oklch(0.44 0.10 160));display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px -4px oklch(0.5 0.11 158 / .55);transition:transform .12s ease">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+              </div>
+            </div>
+            <sc-for list="{{ tabsRight }}" as="t" hint-placeholder-count="2">
+              <div onClick="{{ t.onClick }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0">
+                <div>{{ t.iconEl }}</div>
+                <span style="{{ t.labelStyle }}">{{ t.label }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- ===== ADD MODAL ===== -->
+        <div style="{{ backdropStyle }}" onClick="{{ closeAdd }}"></div>
+        <div style="{{ sheetStyle }}">
+          <div style="width:38px;height:5px;border-radius:99px;background:rgba(35,33,28,.15);margin:10px auto 6px"></div>
+          <div style="padding:6px 22px 0;display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:19px;font-weight:700;color:#23211C">Giao dịch mới</span>
+            <div onClick="{{ closeAdd }}" style="width:32px;height:32px;border-radius:99px;background:#F0EEE7;display:flex;align-items:center;justify-content:center;cursor:pointer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B675F" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+            </div>
+          </div>
+
+          <!-- type toggle -->
+          <div style="margin:16px 22px 0;display:flex;background:#F0EEE7;border-radius:14px;padding:4px">
+            <div onClick="{{ setExpense }}" style="{{ expenseTabStyle }}">Chi tiền</div>
+            <div onClick="{{ setIncome }}" style="{{ incomeTabStyle }}">Thu tiền</div>
+          </div>
+
+          <!-- amount -->
+          <div style="text-align:center;padding:22px 22px 10px">
+            <div style="font-size:13px;color:#9A958B;font-weight:500">Số tiền</div>
+            <div style="font-size:44px;font-weight:700;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums;{{ amountColorStyle }}">{{ amountDisplay }}<span style="font-size:22px;font-weight:600;margin-left:4px">₫</span></div>
+          </div>
+
+          <!-- categories -->
+          <div style="padding:2px 18px 0;display:flex;gap:9px;overflow-x:auto">
+            <sc-for list="{{ catGrid }}" as="c" hint-placeholder-count="6">
+              <div onClick="{{ c.select }}" style="{{ c.wrapStyle }}">
+                <div>{{ c.chip }}</div>
+                <span style="font-size:11px;font-weight:500;color:#6B675F;white-space:nowrap">{{ c.label }}</span>
+              </div>
+            </sc-for>
+          </div>
+
+          <!-- numpad -->
+          <div style="padding:14px 18px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:9px">
+            <sc-for list="{{ pad }}" as="k" hint-placeholder-count="12">
+              <div onClick="{{ k.onClick }}" style="height:52px;border-radius:15px;background:#fff;border:1px solid rgba(35,33,28,.06);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;color:#23211C;cursor:pointer;font-variant-numeric:tabular-nums;user-select:none">{{ k.label }}</div>
+            </sc-for>
+          </div>
+
+          <!-- save -->
+          <div style="padding:14px 18px 26px">
+            <div onClick="{{ save }}" style="{{ saveStyle }}">Lưu giao dịch</div>
+          </div>
+        </div>
+
+      </div>
+    </x-import>
+  </div>
+
+  <!-- ============ WEB ============ -->
+  <div style="flex:none;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;align-items:baseline;gap:10px;padding-left:4px">
+      <span style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8B8579">Web</span>
+      <span style="font-size:13px;color:#A8A296">review &amp; báo cáo</span>
+    </div>
+
+    <x-import component="ChromeWindow" from="./browser-window.jsx" width="1180" height="860" url="chitieu.app/bao-cao" hint-size="1180px,860px">
+      <div style="height:100%;overflow-y:auto;background:#F6F4EF;font-family:'Be Vietnam Pro',system-ui,sans-serif;-webkit-font-smoothing:antialiased">
+        <!-- top bar -->
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:26px 36px 18px">
+          <div style="display:flex;align-items:center;gap:13px">
+            <div style="width:36px;height:36px;border-radius:11px;background:linear-gradient(150deg,oklch(0.52 0.11 156),oklch(0.42 0.10 160));display:flex;align-items:center;justify-content:center">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V5M5 19h14M9 16V9M13 16V6M17 16v-4"></path></svg>
+            </div>
+            <div>
+              <div style="font-size:17px;font-weight:700;color:#23211C;letter-spacing:-.01em">Sổ Chi Tiêu</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div style="font-size:14px;font-weight:600;color:#33312B;background:#fff;border:1px solid rgba(35,33,28,.07);border-radius:11px;padding:9px 15px">Tháng 6, 2026 ▾</div>
+          </div>
+        </div>
+
+        <div style="padding:6px 36px 40px">
+          <!-- KPI row -->
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+            <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+              <div style="background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 2px 10px rgba(35,33,28,.04)">
+                <div style="font-size:13px;color:#9A958B;font-weight:500">{{ k.label }}</div>
+                <div style="font-size:25px;font-weight:700;color:#23211C;letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums">{{ k.value }}</div>
+                <div style="{{ k.deltaStyle }}">{{ k.delta }}</div>
+              </div>
+            </sc-for>
+          </div>
+
+          <!-- two columns -->
+          <div style="display:grid;grid-template-columns:1fr 1.35fr;gap:16px;margin-top:16px">
+            <!-- donut -->
+            <div style="background:#fff;border-radius:18px;padding:24px;box-shadow:0 2px 10px rgba(35,33,28,.04)">
+              <div style="font-size:16px;font-weight:600;color:#23211C;margin-bottom:18px">Cơ cấu chi tiêu</div>
+              <div style="display:flex;align-items:center;gap:26px">
+                <div style="position:relative;width:188px;height:188px;flex:none;display:flex;align-items:center;justify-content:center">
+                  <div>{{ webDonutEl }}</div>
+                  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none">
+                    <div style="font-size:12px;color:#A8A296;font-weight:500">Tổng chi</div>
+                    <div style="font-size:21px;font-weight:700;color:#23211C;font-variant-numeric:tabular-nums">{{ totalTrLabel }}</div>
+                  </div>
+                </div>
+                <div style="flex:1;min-width:0">
+                  <sc-for list="{{ legend }}" as="l" hint-placeholder-count="5">
+                    <div style="display:flex;align-items:center;gap:10px;margin-bottom:13px">
+                      <div>{{ l.dot }}</div>
+                      <span style="flex:1;font-size:13.5px;color:#33312B;font-weight:500">{{ l.label }}</span>
+                      <span style="font-size:13px;color:#9A958B;font-variant-numeric:tabular-nums;margin-right:10px">{{ l.amountLabel }}</span>
+                      <span style="font-size:13.5px;font-weight:600;color:#23211C;width:38px;text-align:right">{{ l.pctLabel }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+
+            <!-- trend -->
+            <div style="background:#fff;border-radius:18px;padding:24px;box-shadow:0 2px 10px rgba(35,33,28,.04)">
+              <div style="font-size:16px;font-weight:600;color:#23211C;margin-bottom:8px">Xu hướng chi tiêu</div>
+              <div>{{ webTrendEl }}</div>
+            </div>
+          </div>
+
+          <!-- budget table + recent -->
+          <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-top:16px">
+            <div style="background:#fff;border-radius:18px;padding:24px;box-shadow:0 2px 10px rgba(35,33,28,.04)">
+              <div style="font-size:16px;font-weight:600;color:#23211C;margin-bottom:6px">Ngân sách theo danh mục</div>
+              <sc-for list="{{ budgetItems }}" as="b" hint-placeholder-count="6">
+                <div style="display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid rgba(35,33,28,.05)">
+                  <div>{{ b.chip }}</div>
+                  <span style="width:96px;font-size:14px;font-weight:500;color:#23211C">{{ b.label }}</span>
+                  <div style="flex:1;height:8px;border-radius:99px;background:#EFEDE6;overflow:hidden">
+                    <div style="{{ b.barStyle }}"></div>
+                  </div>
+                  <span style="width:150px;text-align:right;font-size:13px;color:#6B675F;font-variant-numeric:tabular-nums">{{ b.spentLabel }} / {{ b.limitShort }}</span>
+                  <span style="{{ b.statusStyle }};width:78px;text-align:right">{{ b.statusLabel }}</span>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="background:#fff;border-radius:18px;padding:24px;box-shadow:0 2px 10px rgba(35,33,28,.04)">
+              <div style="font-size:16px;font-weight:600;color:#23211C;margin-bottom:6px">Giao dịch gần đây</div>
+              <sc-for list="{{ recent }}" as="t" hint-placeholder-count="5">
+                <div style="display:flex;align-items:center;gap:13px;padding:11px 0;border-bottom:1px solid rgba(35,33,28,.05)">
+                  <div>{{ t.chip }}</div>
+                  <div style="flex:1;min-width:0">
+                    <div style="font-size:14px;font-weight:500;color:#23211C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.note }}</div>
+                    <div style="font-size:12px;color:#A8A296;margin-top:1px">{{ t.sub }}</div>
+                  </div>
+                  <div style="{{ t.amtStyle }}">{{ t.amtLabel }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+    </x-import>
+  </div>
+
+</div>
+</x-dc>
+
+<!--
+  LOGIC REFERENCE (from the DC prototype's <script data-dc-script>). Port the behavior; values below
+  are the source of truth for config + aggregation. Full original logic is in IMPLEMENTATION.md.
+
+  today = '2026-06-20'; startBalance = 18500000
+  cats: food/transport/shopping/bills/fun/health (expense) + salary/other (income) — see IMPLEMENTATION.md
+  budgets: food 4000000, transport 1500000, shopping 2500000, bills 3000000, fun 1500000, health 1000000
+  trendPrev: T1 9200000, T2 8100000, T3 10500000, T4 7600000, T5 9800000  (current month = T6, computed)
+  goals: Du lịch Đà Nẵng 15000000/9200000 (fun, 'Còn ~2 tháng'); Quỹ khẩn cấp 50000000/32000000 (health, 'Đang đi đúng hướng'); MacBook mới 35000000/11000000 (shopping, 'Còn ~7 tháng')
+
+  helpers: fmt(n)=round(n).toLocaleString('vi-VN')+' ₫'; fmtPlain(n)=round(n).toLocaleString('vi-VN');
+           fmtTr(n)= n>=1e6 ? (round(n/1e5)/10).replace('.',',')+' tr' : round(n/1000)+'k'
+  agg(tx): per-expense-category sums + totExp + totInc; balance = startBalance + totInc - totExp
+  donut: conic-gradient over expense cats sorted desc, each slice = color start..end deg; radial mask hole = size*0.30
+  trend bars: [...trendPrev, {T6: current totExp}], bar height = v/max*(H-44), current month highlighted green
+  history: sort by date desc then id desc; group by date; dateLabel today→'Hôm nay', 2026-06-19→'Hôm qua', else 'D ThM'
+  budgetItems: real% = spent/limit*100; over = >100 → status 'Vượt {fmtTr(spent-limit)}' red, else '{round%}%'
+  numpad keys: 1..9, '000', '0', '⌫'; amount string strips leading zeros, max 12 digits
+  seed transactions (for reference/demo): see IMPLEMENTATION.md — real app uses the household's DB transactions.
+-->
+</body>
+</html>
